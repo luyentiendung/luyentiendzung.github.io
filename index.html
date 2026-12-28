@@ -299,12 +299,6 @@ main:focus{outline:none}
 .filterbar .select{min-height:44px;width:auto}
 .result-line{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:var(--fs-meta);color:var(--color-muted)}
 .linkbtn{border:0;background:none;padding:0 4px;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:var(--color-ink);font-size:var(--fs-meta)}
-.kgroups{display:grid;gap:var(--s9)}
-.kgroup{display:grid;gap:var(--s4)}
-@media (min-width:1100px){.kgroup{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s7);align-items:start}}
-.kg-head{display:grid;gap:8px;justify-items:start}
-.kg-head h2{font-size:clamp(26px,2.6vw,34px)}
-.kgroup .clist li:first-child{border-top-color:var(--color-ink)}
 .empty{display:grid;justify-items:start;gap:var(--s4);padding:var(--s8) var(--s6);border:1px dashed var(--color-border-strong);border-radius:var(--radius-panel);background:rgba(255,255,255,.4)}
 .empty h2,.empty h3{font-size:26px}
 .empty p{color:var(--color-muted);max-width:56ch}
@@ -571,7 +565,6 @@ a.tag:hover{background:#3a1d12}
 main[data-sec="about"] .page-head{--g1:#B23CE6;--g2:#4A0E6B;--px:62%}
 main[data-sec="work"] .page-head{--g1:#2FA39A;--g2:#7A2E08;--px:80%}
 main[data-sec="blog"] .page-head{--g1:#FF7A45;--g2:#5A1405;--px:30%}
-main[data-sec="knowledge"] .page-head{--g1:#3E8F6E;--g2:#0E2A22;--px:70%}
 main[data-sec="photography"] .page-head{--g1:#E0A060;--g2:#3A1F0C;--px:50%}
 main[data-sec="contact"] .page-head{--g1:#FF5B1F;--g2:#0F4A46;--px:20%}
 main[data-sec="chat"] .page-head,main[data-sec="search"] .page-head,main[data-sec="states"] .page-head,main[data-sec="system"] .page-head{--g1:#3a3a3a;--g2:#161616;min-height:0}
@@ -684,17 +677,6 @@ a.tag:hover{background:#2a2a2a;color:var(--color-ink)}
 
 h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 .hero h1,.page-head h1{line-height:1.08}
-/* ---------- Thư viện đọc: mục nhỏ ở trang chủ ---------- */
-.reading{display:grid;gap:var(--s4) var(--s6);align-items:center;padding:var(--s5) var(--s6);border-radius:var(--radius-panel);background:var(--color-surface);text-decoration:none;transition:background var(--dur-fast)}
-.reading:hover{background:var(--color-surface-2)}
-.reading h2{font-size:24px}
-.reading p{color:var(--color-muted);font-size:var(--fs-small);line-height:1.6;max-width:62ch;margin-top:6px}
-.reading .go{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--color-border-strong);white-space:nowrap}
-.reading:hover .go{text-decoration-color:var(--color-accent)}
-.spines{display:flex;align-items:flex-end;gap:4px;height:64px}
-.spines i{display:block;width:12px;border-radius:2px;background:var(--color-border-strong)}
-.spines i:nth-child(4){background:var(--color-accent)}
-@media (min-width:768px){.reading{grid-template-columns:auto minmax(0,1fr) auto}}
 </style>
 </head>
 <body>
@@ -730,15 +712,7 @@ const G=Object.fromEntries(GROUPS.map(g=>[g.id,g]));
 const TOPICS=[
  {id:'product-management',label:'Quản lý sản phẩm'},{id:'market-intelligence',label:'Nghiên cứu thị trường'},
  {id:'ux-ui',label:'UX/UI'},{id:'architecture-interior',label:'Kiến trúc, Nội thất'},
- {id:'photography',label:'Nhiếp ảnh'},{id:'ai-tools',label:'Công cụ AI'},
- {id:'economics-society',label:'Kinh tế, Xã hội'},{id:'psychology',label:'Tâm lý'},{id:'everyday-life',label:'Thường thức cuộc sống'}];
-/* Chủ đề của Thư viện (yêu cầu chủ sở hữu 27/10/2026): mỗi bài thuộc đúng 1 chủ đề. ID dùng chung với TOPICS. */
-const KCATS=[
- {id:'architecture-interior',label:'Kiến trúc, Nội thất',desc:'Bản vẽ, vật liệu, ánh sáng và cách tổ chức không gian sống.'},
- {id:'economics-society',label:'Kinh tế, Xã hội',desc:'Khái niệm kinh tế và hiện tượng xã hội gặp trong đời sống, công việc.'},
- {id:'psychology',label:'Tâm lý',desc:'Cách con người nhận thức, ra quyết định và các thiên kiến thường gặp.'},
- {id:'everyday-life',label:'Thường thức cuộc sống',desc:'Kiến thức thực hành cho sinh hoạt, sức khỏe và tài chính cá nhân.'}];
-const KC=Object.fromEntries(KCATS.map(c=>[c.id,c]));
+ {id:'photography',label:'Nhiếp ảnh'},{id:'ai-tools',label:'Công cụ AI'}];
 const T=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
 /* Theme v2: placeholder tối, sắc nóng theo ảnh tham khảo (cam, tím, xanh mòng két) */
 const TONES={stone:['#8a6a55','#1a1412'],olive:['#7d8f4e','#11160b'],dusk:['#ff6a2b','#230a03'],night:['#35506a','#080b10'],paper:['#d8d0c4','#4a433b'],concrete:['#8b8a86','#171716'],sand:['#e39a55','#2f1607'],sky:['#3fa7a0','#06201f'],ink:['#a347d6','#16061f']};
@@ -754,16 +728,6 @@ const POSTS=[
  {slug:'khi-nao-nghien-cuu-du-de-quyet-dinh',title:'Khi nào nghiên cứu đã đủ để ra quyết định?',date:'2026-09-18',updated:'2026-10-02',read:8,topics:['market-intelligence','product-management'],tone:'stone',featured:true,excerpt:'Một khung đơn giản để biết lúc nào nên dừng thu thập dữ liệu và bắt đầu chọn phương án.'},
  {slug:'doc-mat-bang-nhu-doc-user-flow',title:'Đọc mặt bằng như đọc một user flow',date:'2026-08-05',read:6,topics:['architecture-interior','ux-ui'],tone:'sand',excerpt:'Lối đi, điểm dừng và tầm nhìn trong không gian có nhiều điểm chung với hành trình trên màn hình.'},
  {slug:'kiem-chung-dau-ra-cong-cu-ai',title:'Kiểm chứng đầu ra của công cụ AI trong nghiên cứu',date:'2026-06-21',read:7,topics:['ai-tools','market-intelligence'],tone:'ink',excerpt:'Quy trình ba bước để tách dữ kiện có nguồn khỏi phần diễn giải do mô hình tạo ra.'}];
-const KNOW=[
- {slug:'doc-ban-ve-mat-bang-noi-that',cat:'architecture-interior',title:'Đọc bản vẽ mặt bằng nội thất',level:'Cơ bản',format:'Thuật ngữ',updated:'2026-10-01',excerpt:'Ký hiệu, tỷ lệ, cao độ và cách đọc lưu thông trong một mặt bằng căn hộ.'},
- {slug:'anh-sang-tu-nhien-trong-nha-o',cat:'architecture-interior',title:'Ánh sáng tự nhiên trong nhà ở',level:'Trung bình',format:'Hướng dẫn',updated:'2026-08-14',excerpt:'Hướng cửa, độ sâu phòng và vật liệu bề mặt ảnh hưởng thế nào tới ánh sáng ban ngày.'},
- {slug:'chi-phi-co-hoi',cat:'economics-society',title:'Chi phí cơ hội',level:'Cơ bản',format:'Khái niệm',updated:'2026-09-20',excerpt:'Giá trị của phương án tốt nhất bị bỏ qua khi đưa ra một lựa chọn.'},
- {slug:'lam-phat-va-suc-mua',cat:'economics-society',title:'Lạm phát và sức mua',level:'Trung bình',format:'Khái niệm',updated:'2026-07-02',excerpt:'Vì sao cùng một số tiền mua được ít hơn theo thời gian, và cách đọc chỉ số giá tiêu dùng.'},
- {slug:'thien-kien-xac-nhan',cat:'psychology',title:'Thiên kiến xác nhận',level:'Cơ bản',format:'Khái niệm',updated:'2026-10-12',excerpt:'Xu hướng tìm và tin vào thông tin ủng hộ điều mình đã nghĩ sẵn.',full:true},
- {slug:'hieu-ung-mo-neo',cat:'psychology',title:'Hiệu ứng mỏ neo',level:'Cơ bản',format:'Khái niệm',updated:'2026-06-18',excerpt:'Con số đầu tiên ta nhìn thấy kéo các ước lượng sau đó về phía nó.'},
- {slug:'quy-du-phong-ca-nhan',cat:'everyday-life',title:'Quỹ dự phòng cá nhân',level:'Cơ bản',format:'Hướng dẫn',updated:'2026-09-05',excerpt:'Nên để dành bao nhiêu, giữ ở đâu và khi nào thì được dùng đến.'},
- {slug:'doc-nhan-thanh-phan-thuc-pham',cat:'everyday-life',title:'Đọc nhãn thành phần thực phẩm',level:'Cơ bản',format:'Checklist',updated:'2026-05-27',excerpt:'Thứ tự thành phần, khẩu phần và các chỉ số nên xem trước khi mua.'}];
-KNOW.forEach(k=>k.topics=[k.cat]);
 const RES=[
  {slug:'mau-kich-ban-phong-van-nguoi-dung',title:'Mẫu kịch bản phỏng vấn người dùng',format:'DOCX · PDF',version:'v0.1',topics:['ux-ui'],purpose:'Chuẩn bị buổi phỏng vấn 45 phút với câu hỏi mở theo từng giai đoạn.',audience:'Người làm sản phẩm, nhà nghiên cứu UX mới bắt đầu.',file:null},
  {slug:'checklist-kiem-thu-kha-dung',title:'Checklist kiểm thử khả dụng',format:'PDF',version:'v0.1',topics:['ux-ui'],purpose:'Rà soát chuẩn bị, điều phối và tổng hợp một vòng kiểm thử.',audience:'Nhóm sản phẩm nhỏ không có researcher riêng.',file:null},
@@ -795,19 +759,20 @@ const ICON={
  ext:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'};
 
 /* ---------- state ---------- */
-const S={scene:'auto',glass:'glass',search:'ok',resFile:false,workGroup:'all',workYear:'all',workView:'grid',blogTopic:'all',kTopic:'all',kLevel:'all',kFormat:'all',kQuery:'',variant:null,q:'',sType:'all'};
+const S={scene:'auto',glass:'glass',search:'ok',resFile:false,workGroup:'all',workYear:'all',workView:'grid',blogTopic:'all',variant:null,q:'',sType:'all'};
 
 /* =====================================================================
    ROUTER — hash phẳng (#work, #w-slug), chạy được trên GitHub Pages.
    ===================================================================== */
 const NAV=[['about','Giới thiệu','/about/'],['work','Dự án','/work/'],['blog','Blog','/blog/'],['knowledge','Thư viện','/knowledge/'],['photography','Nhiếp ảnh','/photography/']];
-/* Danh mục sách, nằm trong trang Thư viện, mở trang riêng tại ./library/ */
-const READING={label:'Thư viện đọc',url:'./library/'};
+/* Thư viện là trang riêng cùng website: ./library/ */
+const LIB='./library/';
+const navHref=k=>k==='knowledge'?LIB:'#'+k;
 const STATIC={
  home:['/','Trang chủ',pHome],about:['/about/','Giới thiệu',pAbout],work:['/work/','Dự án',pWork],blog:['/blog/','Blog',pBlog],
- knowledge:['/knowledge/','Thư viện',pKnowledge],resources:['/resources/','Tài nguyên',pResources],photography:['/photography/','Nhiếp ảnh',pPhotography],
+ resources:['/resources/','Tài nguyên',pResources],photography:['/photography/','Nhiếp ảnh',pPhotography],
  contact:['/contact/','Liên hệ',pContact],search:['/search/','Tìm kiếm',pSearch],'not-found':['/404.html','Không tìm thấy trang',pNotFound]};
-const DYN={w:[PROJECTS,'/work/','work',pCase],b:[POSTS,'/blog/','blog',pPost],k:[KNOW,'/knowledge/','knowledge',pKArticle],r:[RES,'/resources/','resources',pResource],p:[ALBUMS,'/photography/','photography',pAlbum]};
+const DYN={w:[PROJECTS,'/work/','work',pCase],b:[POSTS,'/blog/','blog',pPost],r:[RES,'/resources/','resources',pResource],p:[ALBUMS,'/photography/','photography',pAlbum]};
 let current={key:'home'};
 function resolve(h){
   if(!h) h='home';
@@ -819,11 +784,12 @@ function resolve(h){
   }
   return {key:'not-found',path:'/404.html',title:'Không tìm thấy trang',render:pNotFound,section:null,missing:h};
 }
-function navHTML(sec){return NAV.map(([k,l])=>`<a href="#${k}" ${sec===k?'aria-current="page"':''}>${l}</a>`).join('')}
+function navHTML(sec){return NAV.map(([k,l])=>`<a href="${navHref(k)}" ${sec===k?'aria-current="page"':''}>${l}</a>`).join('')}
 let cleanup=[];
 function route(focus=true){
   cleanup.forEach(f=>f());cleanup=[];
   const h=decodeURIComponent(location.hash.slice(1));
+  if(h==='knowledge'||h.startsWith('k-')){location.replace(LIB);return;} // liên kết cũ
   const r=resolve(h); current=r;
   $('#mainNav').innerHTML=navHTML(r.section);
   $('#main').dataset.sec=r.section||r.key.split('-')[0];
@@ -868,7 +834,7 @@ function pHome(){
         <div class="hero-copy">
           <h1 id="heroTitle">Luyện Tiến Dũng</h1>
           <p class="pos">Tôi nghiên cứu thị trường, thiết kế sản phẩm số, không gian nội thất và chụp ảnh. Mỗi dự án ghi rõ phần việc của tôi.</p>
-          <div class="hero-ctas"><a class="btn btn-on-dark" href="#work">Xem dự án ${ICON.arrow}</a><a class="btn btn-ghost-dark" href="#knowledge">Đọc ghi chép</a></div>
+          <div class="hero-ctas"><a class="btn btn-on-dark" href="#work">Xem dự án ${ICON.arrow}</a><a class="btn btn-ghost-dark" href="${LIB}">Đọc ghi chép</a></div>
         </div>
         <div class="legend glass-dark on-dark" id="legend"><span class="label">Bốn nhóm năng lực</span><ul>${GROUPS.map(g=>`<li><a href="#work" data-filter="${g.id}" data-group="${g.id}"><span class="code">${g.code}</span>${esc(g.label)}</a></li>`).join('')}</ul></div>
       </div>
@@ -902,13 +868,12 @@ function pHome(){
 
   <section class="section" style="padding-top:0" aria-labelledby="readTitle">
     <div class="wrap">
-      <div class="intro2"><div><h2 id="readTitle">Ghi chép và thư viện</h2></div><div class="r"><p>Bài viết cá nhân, danh mục sách, bài tra cứu theo bốn chủ đề và tài nguyên.</p><p class="sub">Trừ Thư viện đọc, các bài dưới đây đang là bản mẫu.</p></div></div>
+      <div class="intro2"><div><h2 id="readTitle">Ghi chép và thư viện</h2></div><div class="r"><p>Bài viết cá nhân và danh mục sách để đọc, tra cứu, ghi chú.</p><p class="sub">Các bài blog dưới đây đang là bản mẫu.</p></div></div>
       <div class="grid grid-2">
         <div><div class="section-head" style="margin-bottom:var(--s3)"><h3 style="font-size:22px">Blog</h3><a class="link-arrow" href="#blog"><span>Tất cả bài viết</span> ${ICON.arrow}</a></div>
           <ul class="clist">${POSTS.map(p=>`<li><a class="citem" href="#b-${p.slug}"><div class="top"><span class="tag tag-type">Bài viết</span><span class="meta">${fmtDate(p.date)} · ${p.read} phút đọc</span>${sampleTag}</div><h3>${esc(p.title)}</h3><p>${esc(p.excerpt)}</p></a></li>`).join('')}</ul></div>
-        <div><div class="section-head" style="margin-bottom:var(--s3)"><h3 style="font-size:22px">Thư viện</h3><a class="link-arrow" href="#knowledge"><span>Mở thư viện</span> ${ICON.arrow}</a></div>
-          <ul class="clist"><li><a class="citem" href="${READING.url}"><div class="top"><span class="tag tag-type">Thư viện · Danh mục sách</span></div><h3>${READING.label}</h3><p>923 bản ghi sách theo 14 chuyên đề, có tìm kiếm, đánh dấu và ghi chú.</p></a></li>${KNOW.slice(0,2).map(k=>`<li><a class="citem" href="#k-${k.slug}"><div class="top"><span class="tag tag-type">Thư viện · ${esc(KC[k.cat].label)}</span><span class="meta">Mức ${k.level.toLowerCase()} · cập nhật ${fmtDate(k.updated)}</span>${sampleTag}</div><h3>${esc(k.title)}</h3><p>${esc(k.excerpt)}</p></a></li>`).join('')}
-          <li><a class="citem" href="#r-${RES[0].slug}"><div class="top"><span class="tag tag-type">Tài nguyên · ${RES[0].format}</span>${sampleTag}</div><h3>${esc(RES[0].title)}</h3><p>${esc(RES[0].purpose)}</p></a></li></ul></div>
+        <div><div class="section-head" style="margin-bottom:var(--s3)"><h3 style="font-size:22px">Thư viện</h3><a class="link-arrow" href="${LIB}"><span>Mở thư viện</span> ${ICON.arrow}</a></div>
+          <ul class="clist"><li><a class="citem" href="${LIB}#all"><div class="top"><span class="tag tag-type">923 bản ghi</span></div><h3>Toàn bộ danh mục</h3><p>Tra cứu sách theo 14 chuyên đề, tên tiếng Việt, tựa gốc hoặc tác giả.</p></a></li><li><a class="citem" href="${LIB}#selected"><div class="top"><span class="tag tag-type">117 tác phẩm</span></div><h3>Tuyển chọn</h3><p>Danh sách ưu tiên đọc, xếp theo thứ tự.</p></a></li><li><a class="citem" href="${LIB}#ebooks"><div class="top"><span class="tag tag-type">10 tác phẩm</span></div><h3>Ebook bản mở</h3><p>Bản đọc và tải đã đối chiếu với Project Gutenberg.</p></a></li></ul></div>
       </div>
     </div>
   </section>
@@ -1089,65 +1054,10 @@ function pPost(p){
     </article>
     <aside class="toc toc-desk glass" aria-label="Mục lục bài viết">${tocHTML(secs)}</aside>
   </div>
-  <section aria-labelledby="relP"><div class="section-head"><h2 id="relP">Bài liên quan</h2></div><ul class="clist">${rel.map(r=>`<li><a class="citem" href="#b-${r.slug}"><div class="top"><span class="tag tag-type">Bài viết</span><span class="meta">${fmtDate(r.date)}</span>${sampleTag}</div><h3>${esc(r.title)}</h3></a></li>`).join('')}<li><a class="citem" href="#k-${KNOW[2].slug}"><div class="top"><span class="tag tag-type">Thư viện</span></div><h3>${esc(KNOW[2].title)}</h3></a></li></ul></section>
+  <section aria-labelledby="relP"><div class="section-head"><h2 id="relP">Bài liên quan</h2></div><ul class="clist">${rel.map(r=>`<li><a class="citem" href="#b-${r.slug}"><div class="top"><span class="tag tag-type">Bài viết</span><span class="meta">${fmtDate(r.date)}</span>${sampleTag}</div><h3>${esc(r.title)}</h3></a></li>`).join('')}</ul></section>
   </div>`;
 }
 
-function kFiltered(){const q=norm(S.kQuery);return KNOW.filter(k=>(S.kTopic==='all'||k.cat===S.kTopic)&&(S.kLevel==='all'||k.level===S.kLevel)&&(S.kFormat==='all'||k.format===S.kFormat)&&(!q||norm(k.title+' '+k.excerpt).includes(q)))}
-function pKnowledge(){
-  const levels=[...new Set(KNOW.map(k=>k.level))],formats=[...new Set(KNOW.map(k=>k.format))];
-  return `<div class="wrap">
-  <div class="page-head"><span class="label">Thư viện</span><h1>Thư viện</h1><p class="lede">Danh mục sách và các bài tra cứu. Bốn chủ đề: Kiến trúc, Nội thất · Kinh tế, Xã hội · Tâm lý · Thường thức cuộc sống. Mỗi khái niệm có một trang gốc theo cấu trúc: vấn đề → khái niệm → khi nào dùng → cách áp dụng → ví dụ → giới hạn → nguồn.</p></div>
-  <a class="reading" style="margin-bottom:var(--s6)" href="${READING.url}">
-      <span class="spines" aria-hidden="true">${[46,58,40,64,52,36,60].map(h=>`<i style="height:${h}px"></i>`).join('')}</span>
-      <div><h2 id="libTitle">${READING.label}</h2><p>923 bản ghi sách theo 14 chuyên đề, trong đó 117 tác phẩm được tuyển chọn. Có thể tìm kiếm, đánh dấu và ghi chú khi đọc.</p></div>
-      <span class="go">Mở Thư viện đọc</span></a>
-  <div class="filterbar glass" role="search" aria-label="Tìm và lọc bài trong thư viện">
-    <div class="chips" role="group" aria-label="Chủ đề (chọn một)"><button class="chip" data-kc="all" aria-pressed="${S.kTopic==='all'}">Tất cả <span class="n">${KNOW.length}</span></button>${KCATS.map(c=>`<button class="chip" data-kc="${c.id}" aria-pressed="${S.kTopic===c.id}">${esc(c.label)} <span class="n">${KNOW.filter(k=>k.cat===c.id).length}</span></button>`).join('')}</div>
-    <div class="row">
-      <div class="field" style="flex:1 1 280px"><label class="sr" for="kq">Tìm trong thư viện</label><input class="input input-search" id="kq" type="search" placeholder="Tìm trong thư viện" value="${esc(S.kQuery)}" autocomplete="off"></div>
-      <div class="side">
-      <label class="sr" for="kl">Mức độ</label><select class="select" id="kl"><option value="all">Mọi mức độ</option>${levels.map(l=>`<option ${S.kLevel===l?'selected':''}>${l}</option>`).join('')}</select>
-      <label class="sr" for="kf">Định dạng</label><select class="select" id="kf"><option value="all">Mọi định dạng</option>${formats.map(l=>`<option ${S.kFormat===l?'selected':''}>${l}</option>`).join('')}</select>
-      </div></div>
-  </div>
-  <div id="kResults" aria-live="polite"></div>
-  <p class="meta" style="margin-top:var(--s7)">Mẫu, checklist và file tải về nằm ở <a href="#resources">Tài nguyên</a>.</p></div>`;
-}
-const kItem=k=>`<li><a class="citem" href="#k-${k.slug}"><div class="top"><span class="tag tag-type">${k.format}</span><span class="meta">Mức ${k.level.toLowerCase()} · cập nhật ${fmtDate(k.updated)}</span>${sampleTag}</div><h3>${esc(k.title)}</h3><p>${esc(k.excerpt)}</p></a></li>`;
-function kResultsHTML(){
-  const l=kFiltered();const act=S.kTopic!=='all'||S.kLevel!=='all'||S.kFormat!=='all'||S.kQuery;
-  const line=`<div class="result-line" style="margin-bottom:var(--s4)"><span><b style="color:var(--color-ink)">${l.length}</b> nội dung${S.kTopic!=='all'?` · ${esc(KC[S.kTopic].label)}`:''}</span>${act?'<button class="linkbtn" data-kclear>Xóa bộ lọc</button>':''}</div>`;
-  if(!l.length) return line+`<div class="empty"><h2>Không tìm thấy nội dung phù hợp</h2><p>Thử bỏ bớt bộ lọc, chọn chủ đề khác hoặc tìm trên toàn website.</p><div class="chips"><button class="btn btn-secondary btn-sm" data-kclear>Xóa bộ lọc</button><a class="btn btn-secondary btn-sm" href="#search">Tìm toàn website</a></div></div>`;
-  if(S.kTopic!=='all'){const c=KC[S.kTopic];return line+`<p class="guide" style="margin-bottom:var(--s4);max-width:62ch">${esc(c.desc)}</p><ul class="clist">${l.map(kItem).join('')}</ul>`;}
-  // Tất cả: nhóm theo 4 chủ đề, theo thứ tự cố định
-  return line+`<div class="kgroups">${KCATS.map(c=>{const items=l.filter(k=>k.cat===c.id);if(!items.length)return '';return `<section class="kgroup" aria-labelledby="kg-${c.id}"><div class="kg-head"><h2 id="kg-${c.id}">${esc(c.label)}</h2><p class="guide">${esc(c.desc)}</p><button class="link-arrow linkbtn" style="text-decoration:none;padding:0" data-kc="${c.id}"><span>Xem ${items.length} bài trong chủ đề</span> ${ICON.arrow}</button></div><ul class="clist">${items.map(kItem).join('')}</ul></section>`}).join('')}</div>`;
-}
-function pKArticle(k){
-  const secs=[['k-1','Nội dung này giải quyết vấn đề gì'],['k-2','Khái niệm'],['k-3','Khi nào dùng'],['k-4','Cách áp dụng'],['k-5','Ví dụ'],['k-6','Giới hạn'],['k-7','Tài nguyên và nguồn']];
-  return `<div class="wrap">
-  <header class="art-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="#knowledge">Thư viện</a><span aria-hidden="true">/</span><a href="#knowledge" data-kc-nav="${k.cat}">${esc(KC[k.cat].label)}</a></nav>
-   <h1>${esc(k.title)}</h1><p class="lede" style="margin-top:var(--s4)">${esc(k.excerpt)}</p>
-   <div class="art-meta meta"><span class="tag tag-type">${k.format}</span><span>Mức ${k.level.toLowerCase()}</span><span>Cập nhật ${fmtDate(k.updated)}</span>${sampleTag}</div>
-   </header>
-  <div class="article-layout toc-left">
-    <aside class="toc toc-desk glass" aria-label="Mục lục">${tocHTML(secs)}</aside>
-    <article class="prose">
-      <div class="toc-mob">${tocMob(secs)}</div>
-      <div class="notice"><b>Cấu trúc mẫu</b><span>${k.full?'Nội dung tóm lược kiến thức phổ biến để thử nhịp đọc; chủ sở hữu thay bằng bài thật.':'Khung trống theo 7 phần cố định; xem bài “Thiên kiến xác nhận” để thấy bản có nội dung.'}</span></div>
-      ${k.full?`<h2 id="k-1">Nội dung này giải quyết vấn đề gì</h2><p>Khi đã có sẵn một ý kiến, ta dễ đọc mọi thông tin mới theo hướng củng cố ý kiến đó. Hiểu thiên kiến này giúp đánh giá thông tin công bằng hơn trước khi ra quyết định.</p>
-      <h2 id="k-2">Khái niệm</h2><p>Thiên kiến xác nhận là xu hướng tìm kiếm, ghi nhớ và diễn giải thông tin sao cho phù hợp với niềm tin sẵn có, đồng thời xem nhẹ thông tin trái chiều.</p>
-      <h2 id="k-3">Khi nào dùng</h2><ul><li>Khi đọc tin tức hoặc bình luận về chủ đề mình có quan điểm mạnh.</li><li>Khi đánh giá một phương án mình đã đề xuất.</li><li>Khi tranh luận và thấy mình chỉ nhớ các lập luận ủng hộ.</li></ul>
-      <h2 id="k-4">Cách áp dụng</h2><ol><li>Viết ra điều mình đang tin trước khi tìm thông tin.</li><li>Chủ động tìm ít nhất một nguồn uy tín nói ngược lại.</li><li>Tự hỏi: bằng chứng nào sẽ khiến mình đổi ý?</li><li>Nhờ người không cùng quan điểm đọc lại kết luận.</li></ol>
-      <h2 id="k-5">Ví dụ</h2><blockquote>Hai người đọc cùng một bài báo về giá nhà, mỗi người đều thấy bài báo chứng minh mình đúng.</blockquote>
-      <h2 id="k-6">Giới hạn</h2><p>Nhận biết thiên kiến không làm nó biến mất. Không phải mọi sự kiên định đều là thiên kiến: đôi khi niềm tin ban đầu đã dựa trên bằng chứng tốt.</p>`
-      :secs.slice(0,6).map(([id,t])=>`<h2 id="${id}">${t}</h2><p class="guide">[${t}: chủ sở hữu viết.]</p>`).join('')}
-      <h2 id="k-7">Tài nguyên và nguồn</h2>
-      <ul class="clist" style="padding:0">${KNOW.filter(x=>x.cat===k.cat&&x!==k).map(x=>`<li><a class="citem" href="#k-${x.slug}"><div class="top"><span class="tag tag-type">Cùng chủ đề · ${x.format}</span></div><h3>${esc(x.title)}</h3></a></li>`).join('')}</ul>
-      <div class="refs"><ol><li>[Nguồn tham khảo 1]</li><li>[Nguồn tham khảo 2]</li></ol></div>
-    </article>
-  </div></div>`;
-}
 function pResources(){
   return `<div class="wrap"><div class="page-head"><span class="label">Tài nguyên</span><h1>Mẫu, checklist và công cụ</h1><p class="lede">Mỗi tài nguyên có trang mô tả mục đích, đối tượng, phiên bản và điều kiện sử dụng. Nút tải chỉ xuất hiện khi file có thật.</p></div>
   <div class="scroll-x"><table class="archive" style="min-width:640px"><thead><tr><th>Tài nguyên</th><th>Định dạng</th><th>Phiên bản</th><th>Chủ đề</th><th>Tình trạng</th></tr></thead><tbody>
@@ -1164,7 +1074,7 @@ function pResource(r){
     <div class="decision" style="gap:var(--s4)"><h2 style="font-size:26px">Tải về</h2>
       ${S.resFile?`<p class="guide">File được kiểm tra không trả về 404 trong quá trình build.</p><a class="btn btn-accent" href="#${current.key}" data-fake-dl>Tải ${r.format.split(' ')[0]} · [dung lượng]</a>`:`<div class="notice"><b>Chưa có file</b><span>Nút tải được ẩn. Trang vẫn mô tả tài nguyên; thêm file hoặc URL thật để hiện nút.</span></div>`}
       <h3 style="font-size:20px;margin-top:var(--s3)">Hướng dẫn sử dụng</h3><ol class="guide" style="padding-left:1.2em;margin:0"><li>Đọc phần mục đích và đối tượng.</li><li>Sao chép file, không sửa bản gốc.</li><li>Điều chỉnh theo bối cảnh dự án.</li></ol>
-      <a class="link-arrow" href="#knowledge"><span>Thư viện</span> ${ICON.arrow}</a></div>
+      <a class="link-arrow" href="${LIB}"><span>Thư viện</span> ${ICON.arrow}</a></div>
   </div></div>`;
 }
 function pPhotography(){
@@ -1177,7 +1087,7 @@ function pAlbum(a){
   <div class="sharebar"><a class="link-arrow" href="#photography"><span>Tất cả bộ ảnh</span> ${ICON.arrow}</a></div></div>`;
 }
 function pTopic(t){
-  const items=[...PROJECTS.filter(x=>x.topics.includes(t.id)).map(x=>['Dự án','w',x]),...POSTS.filter(x=>x.topics.includes(t.id)).map(x=>['Bài viết','b',x]),...KNOW.filter(x=>x.topics.includes(t.id)).map(x=>['Bài tra cứu','k',x]),...RES.filter(x=>x.topics.includes(t.id)).map(x=>['Tài nguyên','r',x]),...ALBUMS.filter(x=>x.topics.includes(t.id)).map(x=>['Bộ ảnh','p',x])];
+  const items=[...PROJECTS.filter(x=>x.topics.includes(t.id)).map(x=>['Dự án','w',x]),...POSTS.filter(x=>x.topics.includes(t.id)).map(x=>['Bài viết','b',x]),...RES.filter(x=>x.topics.includes(t.id)).map(x=>['Tài nguyên','r',x]),...ALBUMS.filter(x=>x.topics.includes(t.id)).map(x=>['Bộ ảnh','p',x])];
   const types=[...new Set(items.map(i=>i[0]))];
   return `<div class="wrap"><div class="page-head"><span class="label">Chủ đề</span><h1>${esc(t.label)}</h1><p class="lede">Tất cả nội dung gắn chủ đề này, nhóm theo loại.</p><div class="art-meta meta">${types.map(ty=>`<span>${items.filter(i=>i[0]===ty).length} ${ty.toLowerCase()}</span>`).join(' · ')}</div></div>
   ${items.length?types.map(ty=>`<section style="margin-bottom:var(--s8)"><h2 style="font-size:28px;margin-bottom:var(--s4)">${ty}</h2><ul class="clist">${items.filter(i=>i[0]===ty).map(([l,k,x])=>`<li><a class="citem" href="#${k}-${x.slug}"><div class="top"><span class="tag tag-type">${l}</span>${sampleTag}</div><h3>${esc(x.title)}</h3><p>${esc(x.excerpt||x.summary||x.purpose||x.desc||'')}</p></a></li>`).join('')}</ul></section>`).join(''):`<div class="empty"><h2>Chưa có nội dung cho chủ đề này</h2><p>Chọn một chủ đề khác bên dưới.</p></div>`}
@@ -1195,7 +1105,6 @@ function pContact(){
 function norm(s){return [...String(s)].map(c=>c==='đ'||c==='Đ'?'d':c.normalize('NFD').replace(/[̀-ͯ]/g,'')[0]||c).join('').toLowerCase()}
 const INDEX=[...PROJECTS.map(p=>({type:'project',tl:'Dự án',title:p.title,text:p.summary,url:'/work/'+p.slug+'/',h:'w-'+p.slug,topics:p.topics})),
  ...POSTS.map(p=>({type:'post',tl:'Bài viết',title:p.title,text:p.excerpt,url:'/blog/'+p.slug+'/',h:'b-'+p.slug,topics:p.topics})),
- ...KNOW.map(p=>({type:'knowledge',tl:'Thư viện',title:p.title,text:p.excerpt,url:'/knowledge/'+p.slug+'/',h:'k-'+p.slug,topics:p.topics})),
  ...RES.map(p=>({type:'resource',tl:'Tài nguyên',title:p.title,text:p.purpose,url:'/resources/'+p.slug+'/',h:'r-'+p.slug,topics:p.topics})),
  ...ALBUMS.map(p=>({type:'album',tl:'Bộ ảnh',title:p.title,text:p.desc,url:'/photography/'+p.slug+'/',h:'p-'+p.slug,topics:p.topics}))];
 function hl(text,q){const n=norm(text),i=n.indexOf(q);if(!q||i<0)return esc(text);return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length))}
@@ -1203,7 +1112,7 @@ function snippet(text,q){const n=norm(text),i=n.indexOf(q);if(i<0||text.length<1
 function searchRun(q,type='all'){const nq=norm(q.trim());if(!nq)return[];return INDEX.filter(it=>(type==='all'||it.type===type)&&(norm(it.title).includes(nq)||norm(it.text).includes(nq)||it.topics.some(t=>norm(T[t].label).includes(nq))))}
 let indexLoaded=false;
 function pSearch(){
-  const types=[['all','Tất cả'],['project','Dự án'],['post','Bài viết'],['knowledge','Thư viện'],['resource','Tài nguyên'],['album','Bộ ảnh']];
+  const types=[['all','Tất cả'],['project','Dự án'],['post','Bài viết'],['resource','Tài nguyên'],['album','Bộ ảnh']];
   return `<div class="wrap"><div class="page-head" style="padding-bottom:var(--s5)"><span class="label">Tìm kiếm</span><h1>Tìm trên toàn website</h1></div>
   <form class="filterbar glass" role="search" id="sForm" style="position:static">
     <div class="field"><label for="sq">Từ khóa (có dấu hoặc không dấu)</label><input class="input input-search" id="sq" type="search" value="${esc(S.q)}" placeholder="Ví dụ: kiem thu, mặt bằng, AI" autocomplete="off"></div>
@@ -1211,21 +1120,21 @@ function pSearch(){
   </form>
   <p class="sr" id="sLive" aria-live="polite"></p>
   <div id="sOut"></div>
-  <noscript><div class="notice">Tìm kiếm cần JavaScript. Hãy duyệt theo <a href="#work">Dự án</a>, <a href="#knowledge">Thư viện</a> hoặc chủ đề.</div></noscript></div>`;
+  <noscript><div class="notice">Tìm kiếm cần JavaScript. Hãy duyệt theo <a href="#work">Dự án</a>, <a href="${LIB}">Thư viện</a> hoặc chủ đề.</div></noscript></div>`;
 }
 function searchOut(){
   const out=$('#sOut');if(!out)return;
-  if(S.search==='error'){out.innerHTML=`<div class="errbox" role="alert"><h3>Không tải được chỉ mục tìm kiếm</h3><p>Kiểm tra kết nối rồi thử lại, hoặc duyệt theo danh mục.</p><div class="chips"><button class="btn btn-primary btn-sm" data-retry>Thử lại</button><a class="btn btn-secondary btn-sm" href="#knowledge">Thư viện</a><a class="btn btn-secondary btn-sm" href="#work">Dự án</a></div></div>`;$('#sLive').textContent='Lỗi tải chỉ mục tìm kiếm';return;}
+  if(S.search==='error'){out.innerHTML=`<div class="errbox" role="alert"><h3>Không tải được chỉ mục tìm kiếm</h3><p>Kiểm tra kết nối rồi thử lại, hoặc duyệt theo danh mục.</p><div class="chips"><button class="btn btn-primary btn-sm" data-retry>Thử lại</button><a class="btn btn-secondary btn-sm" href="${LIB}">Thư viện</a><a class="btn btn-secondary btn-sm" href="#work">Dự án</a></div></div>`;$('#sLive').textContent='Lỗi tải chỉ mục tìm kiếm';return;}
   if(!indexLoaded){out.innerHTML=`<div style="display:grid;gap:16px" aria-busy="true"><span class="meta">Đang tải chỉ mục…</span>${[1,2,3].map(()=>'<div style="display:grid;gap:8px;padding:16px 0;border-top:1px solid var(--color-border)"><div class="skel" style="height:14px;width:120px"></div><div class="skel" style="height:24px;width:60%"></div><div class="skel" style="height:14px;width:85%"></div></div>').join('')}</div>`;setTimeout(()=>{indexLoaded=true;searchOut()},700);return;}
   if(!S.q.trim()){out.innerHTML=`<div style="display:grid;gap:var(--s4)"><span class="label">Gợi ý theo chủ đề</span><div class="chips">${TOPICS.map(t=>`<a class="chip" href="#t-${t.id}">${esc(t.label)}</a>`).join('')}</div><p class="guide">Thử gõ không dấu: “phong van”, “mat bang”.</p></div>`;$('#sLive').textContent='';return;}
   const nq=norm(S.q.trim()),res=searchRun(S.q,S.sType);
   $('#sLive').textContent=`${res.length} kết quả cho “${S.q}”`;
-  if(!res.length){out.innerHTML=`<div class="empty"><h2>Không có kết quả cho “${esc(S.q)}”</h2><p>Kiểm tra chính tả, thử từ ngắn hơn hoặc bỏ lọc loại nội dung.</p><div class="chips">${S.sType!=='all'?'<button class="btn btn-secondary btn-sm" data-st="all">Tìm mọi loại nội dung</button>':''}<a class="btn btn-secondary btn-sm" href="#knowledge">Duyệt thư viện</a></div></div>`;return;}
+  if(!res.length){out.innerHTML=`<div class="empty"><h2>Không có kết quả cho “${esc(S.q)}”</h2><p>Kiểm tra chính tả, thử từ ngắn hơn hoặc bỏ lọc loại nội dung.</p><div class="chips">${S.sType!=='all'?'<button class="btn btn-secondary btn-sm" data-st="all">Tìm mọi loại nội dung</button>':''}<a class="btn btn-secondary btn-sm" href="${LIB}">Duyệt thư viện</a></div></div>`;return;}
   out.innerHTML=`<div class="result-line" style="margin-bottom:var(--s3)"><b style="color:var(--color-ink)">${res.length}</b> kết quả cho “${esc(S.q)}”</div><ul class="clist">${res.map(r=>`<li><a class="citem" href="#${r.h}"><div class="top"><span class="tag tag-type">${r.tl}</span></div><h3>${hl(r.title,nq)}</h3><p>${snippet(r.text,nq)}</p></a></li>`).join('')}</ul>`;
 }
 function pNotFound(){
   return `<div class="wrap not-found"><div class="big404" aria-hidden="true">404</div><h1 style="margin-top:var(--s5)">Không tìm thấy trang</h1><p class="lede" style="margin-top:var(--s4)">Địa chỉ có thể đã đổi hoặc chưa từng tồn tại${current.missing?` (<code>#${esc(current.missing)}</code>)`:''}.</p>
-  <div class="chips" style="margin-top:var(--s6)"><a class="btn btn-primary" href="#home">Về trang chủ</a><a class="btn btn-secondary" href="#work">Dự án</a><a class="btn btn-secondary" href="#knowledge">Thư viện</a><button class="btn btn-secondary" data-open-search>Tìm kiếm</button></div></div>`;
+  <div class="chips" style="margin-top:var(--s6)"><a class="btn btn-primary" href="#home">Về trang chủ</a><a class="btn btn-secondary" href="#work">Dự án</a><a class="btn btn-secondary" href="${LIB}">Thư viện</a><button class="btn btn-secondary" data-open-search>Tìm kiếm</button></div></div>`;
 }
 
 /* =====================================================================
@@ -1234,7 +1143,7 @@ function pNotFound(){
 function renderFooter(){
   $('#siteFooter').innerHTML=`<div class="wrap"><div class="ftr">
    <div><p class="small-id">Luyện Tiến Dũng. Nghiên cứu, sản phẩm và thiết kế.</p></div>
-   <div><h2>Điều hướng</h2><ul>${NAV.map(([k,l])=>`<li><a href="#${k}">${l}</a></li>`).join('')}</ul></div>
+   <div><h2>Điều hướng</h2><ul>${NAV.map(([k,l])=>`<li><a href="${navHref(k)}">${l}</a></li>`).join('')}</ul></div>
    <div><h2>Nội dung</h2><ul><li><a href="#resources">Tài nguyên</a></li><li><a href="#t-product-management">Chủ đề</a></li><li><a href="#search">Tìm kiếm</a></li></ul></div>
    <div><h2>Kết nối</h2><ul><li><a href="#contact">Liên hệ</a></li><li><a href="${CONTACT.github}" target="_blank" rel="noopener">GitHub ${ICON.ext}<span class="sr"> (mở tab mới)</span></a></li></ul></div>
   </div><div class="ftr-bottom"><span>© 2026 Luyện Tiến Dũng</span></div></div>`;
@@ -1260,7 +1169,7 @@ function closeLayer(){
 function openMenu(){
   $('#openMenu').setAttribute('aria-expanded','true');
   openLayer(`<div class="overlay"></div><div class="sheet glass" role="dialog" aria-modal="true" aria-label="Menu" id="menuSheet"><div class="top"><span class="label">Menu</span><button class="icon-btn" data-close aria-label="Đóng menu">${ICON.close}</button></div>
-  <nav aria-label="Điều hướng chính (di động)"><ul><li><a href="#home" ${current.key==='home'?'aria-current="page"':''}>Trang chủ <span aria-hidden="true">→</span></a></li>${NAV.map(([k,l])=>`<li><a href="#${k}" ${current.section===k?'aria-current="page"':''}>${l} <span aria-hidden="true">→</span></a></li>`).join('')}</ul></nav>
+  <nav aria-label="Điều hướng chính (di động)"><ul><li><a href="#home" ${current.key==='home'?'aria-current="page"':''}>Trang chủ <span aria-hidden="true">→</span></a></li>${NAV.map(([k,l])=>`<li><a href="${navHref(k)}" ${current.section===k?'aria-current="page"':''}>${l} <span aria-hidden="true">→</span></a></li>`).join('')}</ul></nav>
   <div class="sub"><a class="btn btn-primary btn-sm" href="#contact">Liên hệ</a><button class="btn btn-secondary btn-sm" data-open-search>Tìm kiếm</button></div></div>`);
   $$('#menuSheet a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('is-locked');$('#layers').innerHTML='';$('#openMenu').setAttribute('aria-expanded','false')}));
 }
@@ -1288,7 +1197,7 @@ let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add
 
 /* ---------- event wiring (delegated) ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-kc],[data-kc-nav],[data-filter],[data-anchor],[data-g],[data-v],[data-clear],[data-bt],[data-kclear],[data-variant],[data-st],[data-retry],[data-copy],[data-lb],[data-open-search],[data-load3d],[data-pause],[data-rot]');
+  const t=e.target.closest('[data-filter],[data-anchor],[data-g],[data-v],[data-clear],[data-bt],[data-variant],[data-st],[data-retry],[data-copy],[data-lb],[data-open-search],[data-load3d],[data-pause],[data-rot]');
   if(!t)return;
   if(t.dataset.filter){S.workGroup=t.dataset.filter;S.workYear='all';if(location.hash==='#work'){e.preventDefault();route()}return;}
   if(t.dataset.anchor){e.preventDefault();const id=t.dataset.anchor;const go=()=>{const el=document.getElementById(id);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const h=el.querySelector('h2')||el;h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}};
@@ -1298,9 +1207,6 @@ document.addEventListener('click',e=>{
   if(t.dataset.v&&t.closest('.view-toggle')){S.workView=t.dataset.v;$$('.view-toggle button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.workView));$('#workResults').innerHTML=workResultsHTML();return;}
   if(t.hasAttribute('data-clear')){S.workGroup='all';S.workYear='all';route(false);$('[data-g="all"]').focus();return;}
   if(t.dataset.bt){S.blogTopic=t.dataset.bt;const y=window.scrollY;route(false);window.scrollTo(0,y);const b=$(`[data-bt="${S.blogTopic}"]`);b&&b.focus({preventScroll:true});return;}
-  if(t.dataset.kc){S.kTopic=t.dataset.kc;$$('[data-kc]').forEach(b=>b.matches('.chip')&&b.setAttribute('aria-pressed',b.dataset.kc===S.kTopic));$('#kResults').innerHTML=kResultsHTML();if(!t.matches('.chip')){const c=$(`.chip[data-kc="${S.kTopic}"]`);c&&c.focus()}return;}
-  if(t.dataset.kcNav){S.kTopic=t.dataset.kcNav;return;}
-  if(t.hasAttribute('data-kclear')){S.kTopic=S.kLevel=S.kFormat='all';S.kQuery='';route(false);return;}
   if(t.dataset.variant){S.variant=t.dataset.variant;const y=window.scrollY;route(false);window.scrollTo(0,y);$(`[data-variant="${S.variant}"]`).focus({preventScroll:true});return;}
   if(t.dataset.st){S.sType=t.dataset.st;$$('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===S.sType));searchOut();return;}
   if(t.hasAttribute('data-retry')){S.search='ok';indexLoaded=false;searchOut();return;}
@@ -1320,7 +1226,6 @@ function afterRender(r){
   if(r.key==='home') scene=mountScene();
   else scene=null;
   if(r.key==='work'){$('#workResults').innerHTML=workResultsHTML();$('#yearSel').addEventListener('change',e=>{S.workYear=e.target.value;$('#workResults').innerHTML=workResultsHTML()})}
-  if(r.key==='knowledge'){$('#kResults').innerHTML=kResultsHTML();const up=()=>{$('#kResults').innerHTML=kResultsHTML()};$('#kq').addEventListener('input',e=>{S.kQuery=e.target.value;up()});[['kl','kLevel'],['kf','kFormat']].forEach(([id,k])=>$('#'+id).addEventListener('change',e=>{S[k]=e.target.value;up()}))}
   if(r.key==='search'){searchOut();let tm;$('#sq').addEventListener('input',e=>{S.q=e.target.value;clearTimeout(tm);tm=setTimeout(()=>{searchOut()},150)});$('#sForm').addEventListener('submit',e=>{e.preventDefault();searchOut()})}
   const cmp=$('#cmpRange');if(cmp)cmp.addEventListener('input',()=>$('#cmp').style.setProperty('--pos',cmp.value+'%'));
   const tocLinks=$$('.toc-desk a[data-anchor]');
